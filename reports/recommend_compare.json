@@ -17,11 +17,11 @@
       "sec": 0.01
     },
     "itemknn": {
-      "p@10": 0.2237,
-      "r@10": 0.6194,
+      "p@10": 0.2159,
+      "r@10": 0.5978,
       "cold_p@10": 0.0231,
-      "coverage": 1.0,
-      "novelty": 0.2358,
+      "coverage": 0.9833,
+      "novelty": 0.236,
       "sec": 0.01
     },
     "mf": {
@@ -38,7 +38,7 @@
       "cold_p@10": 0.0154,
       "coverage": 1.0,
       "novelty": 0.2401,
-      "sec": 1.08
+      "sec": 1.07
     },
     "socialmf_fixed(alpha=0.6)": {
       "p@10": 0.2125,
@@ -46,7 +46,7 @@
       "cold_p@10": 0.0231,
       "coverage": 1.0,
       "novelty": 0.2372,
-      "sec": 1.12
+      "sec": 1.11
     },
     "socialmf_fixed(alpha=0.0)": {
       "p@10": 0.185,
@@ -54,7 +54,7 @@
       "cold_p@10": 0.0154,
       "coverage": 1.0,
       "novelty": 0.238,
-      "sec": 1.11,
+      "sec": 1.13,
       "alpha": 0.0
     },
     "socialmf_cold(improved)": {
@@ -63,7 +63,7 @@
       "cold_p@10": 0.0385,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.13,
+      "sec": 1.14,
       "alpha": 0.6,
       "beta": 0.2
     },
@@ -83,7 +83,7 @@
       "cold_p@10": 0.0308,
       "coverage": 1.0,
       "novelty": 0.237,
-      "sec": 1.13
+      "sec": 1.14
     }
   },
   "alpha_grid": [
@@ -94,7 +94,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.238,
-      "sec": 1.11,
+      "sec": 1.13,
       "alpha": 0.0
     },
     {
@@ -104,7 +104,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2378,
-      "sec": 1.12,
+      "sec": 1.11,
       "alpha": 0.1
     },
     {
@@ -114,7 +114,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2376,
-      "sec": 1.12,
+      "sec": 1.11,
       "alpha": 0.3
     },
     {
@@ -134,7 +134,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.1,
+      "sec": 1.11,
       "alpha": 1.0
     },
     {
@@ -167,7 +167,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2374,
-      "sec": 1.13,
+      "sec": 1.11,
       "alpha": 0.3,
       "beta": 0.2
     },
@@ -233,7 +233,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.13,
+      "sec": 1.14,
       "alpha": 0.6,
       "beta": 0.2
     },
@@ -244,7 +244,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.11,
+      "sec": 1.12,
       "alpha": 0.6,
       "beta": 0.4
     },
@@ -266,7 +266,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2372,
-      "sec": 1.12,
+      "sec": 1.13,
       "alpha": 0.6,
       "beta": 0.8
     },
@@ -288,7 +288,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.237,
-      "sec": 1.11,
+      "sec": 1.12,
       "alpha": 1.0,
       "beta": 0.0
     },
@@ -299,7 +299,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.12,
+      "sec": 1.13,
       "alpha": 1.0,
       "beta": 0.2
     },
@@ -310,7 +310,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2371,
-      "sec": 1.11,
+      "sec": 1.13,
       "alpha": 1.0,
       "beta": 0.4
     },
@@ -332,7 +332,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2372,
-      "sec": 1.12,
+      "sec": 1.11,
       "alpha": 1.0,
       "beta": 0.8
     },
@@ -343,7 +343,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2372,
-      "sec": 1.1,
+      "sec": 1.11,
       "alpha": 1.0,
       "beta": 1.0
     }
@@ -355,7 +355,7 @@
     "cold_users": 26,
     "coverage": 1.0,
     "novelty": 0.2371,
-    "sec": 1.13,
+    "sec": 1.14,
     "alpha": 0.6,
     "beta": 0.2
   },
@@ -433,7 +433,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2357,
-      "sec": 0.02,
+      "sec": 0.01,
       "w_social": 0.3,
       "w_group": 0.5
     },
@@ -444,7 +444,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2357,
-      "sec": 0.02,
+      "sec": 0.01,
       "w_social": 0.3,
       "w_group": 0.8
     },
@@ -466,7 +466,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2357,
-      "sec": 0.02,
+      "sec": 0.01,
       "w_social": 0.5,
       "w_group": 0.3
     },
@@ -510,7 +510,7 @@
       "cold_users": 26,
       "coverage": 1.0,
       "novelty": 0.2358,
-      "sec": 0.02,
+      "sec": 0.01,
       "w_social": 0.8,
       "w_group": 0.3
     },
