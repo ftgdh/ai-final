@@ -41,7 +41,7 @@ def cv_eval(make_model, X, y, folds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--folds", type=int, default=10)
     a = ap.parse_args()
     d = D.load_all("data")
     X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=False, norm=False)
