@@ -1,0 +1,153 @@
+{
+  "grid": [
+    {
+      "k": 2,
+      "silhouette": 0.1432,
+      "inertia": 205.1,
+      "n_iter": 4,
+      "sizes": [
+        169,
+        151
+      ],
+      "ari_group": 0.4421,
+      "ari_dept": -0.0007,
+      "min_size": 151,
+      "max_share": 0.528
+    },
+    {
+      "k": 3,
+      "silhouette": 0.1151,
+      "inertia": 194.7,
+      "n_iter": 8,
+      "sizes": [
+        88,
+        151,
+        81
+      ],
+      "ari_group": 0.5704,
+      "ari_dept": -0.0022,
+      "min_size": 81,
+      "max_share": 0.472
+    },
+    {
+      "k": 4,
+      "silhouette": 0.0921,
+      "inertia": 189.2,
+      "n_iter": 15,
+      "sizes": [
+        55,
+        149,
+        51,
+        65
+      ],
+      "ari_group": 0.5101,
+      "ari_dept": -0.0026,
+      "min_size": 51,
+      "max_share": 0.466
+    },
+    {
+      "k": 5,
+      "silhouette": 0.0195,
+      "inertia": 184.0,
+      "n_iter": 8,
+      "sizes": [
+        51,
+        136,
+        38,
+        64,
+        31
+      ],
+      "ari_group": 0.5016,
+      "ari_dept": -0.0028,
+      "min_size": 31,
+      "max_share": 0.425
+    },
+    {
+      "k": 6,
+      "silhouette": 0.0256,
+      "inertia": 179.8,
+      "n_iter": 13,
+      "sizes": [
+        46,
+        31,
+        64,
+        20,
+        43,
+        116
+      ],
+      "ari_group": 0.4539,
+      "ari_dept": -0.0045,
+      "min_size": 20,
+      "max_share": 0.362
+    },
+    {
+      "k": 7,
+      "silhouette": 0.0263,
+      "inertia": 177.8,
+      "n_iter": 8,
+      "sizes": [
+        50,
+        95,
+        31,
+        60,
+        29,
+        11,
+        44
+      ],
+      "ari_group": 0.4325,
+      "ari_dept": -0.001,
+      "min_size": 11,
+      "max_share": 0.297
+    },
+    {
+      "k": 8,
+      "silhouette": 0.0271,
+      "inertia": 173.7,
+      "n_iter": 10,
+      "sizes": [
+        41,
+        85,
+        32,
+        17,
+        17,
+        25,
+        32,
+        71
+      ],
+      "ari_group": 0.4513,
+      "ari_dept": -0.0029,
+      "min_size": 17,
+      "max_share": 0.266
+    }
+  ],
+  "best_silhouette": {
+    "k": 2,
+    "silhouette": 0.1432,
+    "inertia": 205.1,
+    "n_iter": 4,
+    "sizes": [
+      169,
+      151
+    ],
+    "ari_group": 0.4421,
+    "ari_dept": -0.0007,
+    "min_size": 151,
+    "max_share": 0.528
+  },
+  "chosen": {
+    "k": 3,
+    "silhouette": 0.1151,
+    "inertia": 194.7,
+    "n_iter": 8,
+    "sizes": [
+      88,
+      151,
+      81
+    ],
+    "ari_group": 0.5704,
+    "ari_dept": -0.0022,
+    "min_size": 81,
+    "max_share": 0.472
+  },
+  "rule": "运营可用约束: 最小簇>=50 人且最大簇<=50% 用户, 再取轮廓系数最高"
+}

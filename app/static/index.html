@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>校园社群 · 推荐与内容审核平台</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1b1f24; --sub:#6b7280;
+    --line:#e5e7eb; --brand:#2f6feb; --ok:#12805c; --warn:#b45309; --bad:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:17px}
+  .logo span{color:var(--brand)}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{border:0;background:transparent;padding:7px 13px;border-radius:8px;cursor:pointer;color:var(--sub);font-size:14px}
+  nav button.active{background:#eaf1ff;color:var(--brand);font-weight:600}
+  .who{margin-left:auto;font-size:13px;color:var(--sub)}
+  main{max-width:1080px;margin:22px auto 60px;padding:0 20px}
+  .view{display:none}
+  .view.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  h2{font-size:18px;margin:0 0 4px}
+  .hint{color:var(--sub);font-size:13px;margin:0 0 14px}
+  input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;background:#fff}
+  textarea{min-height:96px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:0 0 auto}
+  .row .grow{flex:1 1 220px}
+  button.primary{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font:inherit}
+  button.primary:disabled{opacity:.6;cursor:default}
+  button.ghost{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--sub)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);background:#fafafa;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--sub)}
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .b-normal{background:#e6f6ef;color:var(--ok)}
+  .b-ad{background:#fff4e5;color:var(--warn)}
+  .b-abuse{background:#fdeaea;color:var(--bad)}
+  .b-privacy{background:#eef0ff;color:#4b45c6}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .kv div{background:#fafbfc;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .kv b{display:block;font-size:12px;color:var(--sub);font-weight:500}
+  .kv span{font-size:14px}
+  mark{background:#fff2a8;padding:0 2px;border-radius:3px}
+  .item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .item .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .item .name{font-weight:600}
+  .item .cat{font-size:12px;color:var(--sub);background:#f3f4f6;padding:2px 8px;border-radius:999px}
+  .item .score{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
+  .item .why{margin-top:6px;font-size:14px}
+  .ev{margin-top:6px;font-size:12.5px;color:var(--sub)}
+  .ev code{background:#f6f7f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-right:6px;color:#374151}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--sub);font-weight:500;font-size:12.5px;background:#fafbfc}
+  .json{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow:auto;max-height:320px}
+  .perfbar{height:8px;background:#eef1f5;border-radius:999px;overflow:hidden}
+  .perfbar i{display:block;height:100%;background:var(--brand)}
+  .empty{color:var(--sub);font-size:13.5px;padding:10px 0}
+  .tag{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--sub);margin-left:6px}
+  .warnbox{background:#fff8ec;border:1px solid #f5d9a8;color:#8a5a00;border-radius:9px;padding:9px 12px;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo">校园社群 · <span>推荐与内容审核</span></div>
+    <nav>
+      <button data-view="login" class="active">登录</button>
+      <button data-view="publish">发布</button>
+      <button data-view="feed">推荐流</button>
+      <button data-view="audit">审核记录</button>
+      <button data-view="perf">性能看板</button>
+    </nav>
+    <div class="who" id="who">未登录</div>
+  </div>
+</header>
+
+<main>
+  <!-- 登录 -->
+  <section class="view active" id="v-login">
+    <div class="card">
+      <h2>登录演示账号</h2>
+      <p class="hint">用 u0001–u0320 任一用户进入(默认 u0121, 交互适中, 推荐流更直观); 推荐流会按该用户的历史交互生成。</p>
+      <div class="row">
+        <input class="grow" id="uid" type="text" value="u0121" placeholder="例如 u0121" />
+        <button class="primary" id="btn-login">进入</button>
+        <button class="ghost" id="btn-rand">随机用户</button>
+      </div>
+      <div class="chips" id="user-chips"></div>
+      <div id="login-info" class="empty"></div>
+    </div>
+  </section>
+
+  <!-- 发布 -->
+  <section class="view" id="v-publish">
+    <div class="card">
+      <h2>发布内容</h2>
+      <p class="hint">发布前先经过大模型审核; 审核结果包含可回溯到原文的证据片段与降级标记。</p>
+      <textarea id="pub-text" placeholder="输入要发布到校园社群的内容…"></textarea>
+      <div class="chips">
+        <span class="chip" data-fill="图书馆三楼自习，有人一起吗">正常-自习</span>
+        <span class="chip" data-fill="第三章课后题资料免费领，加微信">广告</span>
+        <span class="chip" data-fill="四六级模考都不会，你脑子有问题吧">辱骂</span>
+        <span class="chip" data-fill="宿舍 3 栋 402 钥匙我配了一把，随便进">隐私</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="btn-pub">提交审核</button>
+        <button class="ghost" id="btn-clear">清空</button>
+      </div>
+      <div id="pub-result"></div>
+    </div>
+  </section>
+
+  <!-- 推荐流 -->
+  <section class="view" id="v-feed">
+    <div class="card">
+      <h2>推荐流</h2>
+      <p class="hint">每条推荐都附可核验理由: 依据来自“你读过的哪条内容 + 物品相似度”, 不是模型编造的文案。</p>
+      <div class="row">
+        <input class="grow" id="feed-uid" type="text" value="u0121" />
+        <select id="feed-k" style="width:110px">
+          <option value="10">Top 10</option>
+          <option value="20">Top 20</option>
+        </select>
+        <button class="primary" id="btn-feed">刷新推荐</button>
+      </div>
+      <div id="feed-meta" class="empty"></div>
+      <div id="feed-list"></div>
+    </div>
+  </section>
+
+  <!-- 审核记录 -->
+  <section class="view" id="v-audit">
+    <div class="card">
+      <h2>审核记录</h2>
+      <p class="hint">发布过的内容及审核结论, 证据片段高亮显示在原文中。</p>
+      <div class="row"><button class="ghost" id="btn-audit">刷新</button><span id="audit-meta" class="hint"></span></div>
+      <div id="audit-body"></div>
+    </div>
+  </section>
+
+  <!-- 性能看板 -->
+  <section class="view" id="v-perf">
+    <div class="card">
+      <h2>接口性能 / 运行状态</h2>
+      <p class="hint">P50/P95 来自本进程最近 5000 次推荐请求的分阶段计时; 先到“推荐流”点几次刷新, 再回来查看。</p>
+      <div class="row"><button class="ghost" id="btn-perf">刷新</button></div>
+      <div id="perf-body"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt!==undefined) e.textContent = txt; return e; };
+const LAUNCH = ["normal","ad","abuse","privacy"];
+const LABEL_CN = {normal:"正常", ad:"广告", abuse:"辱骂", privacy:"隐私泄露"};
+
+let state = { user: null };
+
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.detail || ("HTTP "+r.status));
+  return j;
+}
+function badge(label){
+  const s = el("span", "badge b-"+(LAUNCH.includes(label)?label:"normal"), LABEL_CN[label]||label);
+  return s;
+}
+function highlight(text, ev){
+  const box = el("div");
+  if(!ev){ box.textContent = text; return box; }
+  const p = text.indexOf(ev);
+  if(p < 0){ box.textContent = text; return box; }
+  box.append(document.createTextNode(text.slice(0,p)));
+  box.append(el("mark", null, ev));
+  box.append(document.createTextNode(text.slice(p+ev.length)));
+  return box;
+}
+function switchView(name){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.view===name));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="v-"+name));
+  if(name==="audit") loadAudit();
+  if(name==="perf") loadPerf();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+
+// ---------- 登录 ----------
+async function loadUsers(){
+  try{
+    const d = await api("/api/users?limit=12");
+    const box = $("#user-chips"); box.innerHTML="";
+    d.users.forEach(u=>{
+      const c = el("span","chip",`${u.user_id} · ${u.dept} · ${u.interactions}条`);
+      c.onclick = ()=>{ $("#uid").value = u.user_id; doLogin(); };
+      box.append(c);
+    });
+  }catch(e){}
+}
+async function doLogin(){
+  const uid = $("#uid").value.trim();
+  try{
+    const d = await api("/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_id: uid})});
+    state.user = d;
+    $("#who").textContent = `${d.name} · ${d.dept} · 社群组 ${d.group_id}`;
+    $("#feed-uid").value = d.user_id;
+    $("#login-info").textContent = `已登录: ${d.user_id}`;
+    switchView("feed"); loadFeed();
+  }catch(e){
+    $("#login-info").textContent = "登录失败: " + e.message;
+  }
+}
+$("#btn-login").onclick = doLogin;
+$("#btn-rand").onclick = ()=>{ $("#uid").value = "u" + String(Math.floor(Math.random()*320)+1).padStart(4,"0"); doLogin(); };
+
+// ---------- 发布 ----------
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ $("#pub-text").value = c.dataset.fill; });
+$("#btn-clear").onclick = ()=>{ $("#pub-text").value=""; $("#pub-result").innerHTML=""; };
+$("#btn-pub").onclick = async ()=>{
+  const text = $("#pub-text").value.trim();
+  const box = $("#pub-result");
+  box.innerHTML = "";
+  if(text.length < 4){ box.append(el("div","empty","至少 4 个字")); return; }
+  const btn = $("#btn-pub"); btn.disabled = true;
+  try{
+    const d = await api("/api/publish", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text})});
+    const a = d.audit;
+    const card = el("div","card");
+    const head = el("div","row");
+    head.append(badge(a.label));
+    head.append(el("span", null, d.published ? " · 已发布, 进入推荐池" : " · 未发布"));
+    card.append(head);
+
+    const evBox = el("div","item"); evBox.style.marginTop="12px";
+    evBox.append(highlight(text, a.evidence));
+    card.append(evBox);
+
+    const kv = el("div","kv");
+    const rows = [
+      ["置信度", a.confidence],
+      ["证据片段", a.evidence || "(空)"],
+      ["证据位置", `[${a.evidence_span[0]}, ${a.evidence_span[1]})`],
+      ["证据来源", {model:"模型原样输出", extracted:"后端按关键词抽取", fallback:"离线规则降级", none:"无"}[a.evidence_source] || a.evidence_source],
+      ["可在原文回溯", a.evidence_verified ? "是" : "—"],
+      ["后端 / 模型", `${a.backend} / ${a.model}`],
+      ["尝试次数", a.attempts],
+      ["是否降级", a.degraded ? "是 · " + a.fallback_reason : "否"],
+      ["本请求耗时", a.latency_ms + " ms"],
+    ];
+    rows.forEach(([k,v])=>{ const d1=el("div"); d1.append(el("b",null,k)); d1.append(el("span",null,String(v))); kv.append(d1); });
+    card.append(kv);
+    if(a.degraded) card.append(el("div","warnbox","当前结果来自离线降级链路, 结构化字段与在线一致, 可直接入库。"));
+
+    const det = el("details"); det.style.marginTop="12px";
+    det.append(el("summary", null, "查看完整结构化 JSON"));
+    const pre = el("div","json"); pre.textContent = JSON.stringify(a, null, 2); det.append(pre);
+    card.append(det);
+    box.append(card);
+    loadAudit();
+  }catch(e){
+    box.append(el("div","empty","失败: " + e.message));
+  }finally{ btn.disabled = false; }
+};
+
+// ---------- 推荐流 ----------
+async function loadFeed(){
+  const uid = $("#feed-uid").value.trim(), k = $("#feed-k").value;
+  const box = $("#feed-list"); box.innerHTML = "";
+  $("#feed-meta").textContent = "加载中…";
+  try{
+    const d = await api(`/api/recommend?user_id=${encodeURIComponent(uid)}&k=${k}`);
+    $("#feed-meta").textContent =
+      `用户 ${d.user_id} · ${d.items.length} 条 · 耗时 ${d.latency_ms} ms · 缓存${d.cache_hit?"命中":"未命中"} · 数据版本 v${d.version}`;
+    if(!d.items.length) box.append(el("div","empty","该用户已读完所有内容"));
+    d.items.forEach(it=>{
+      const card = el("div","item");
+      const top = el("div","top");
+      top.append(el("span","name",it.title));
+      top.append(el("span","cat",it.category));
+      if(it.reason_type==="social") top.append(el("span","tag","社交/热度兜底"));
+      if(it.reason_type==="popular") top.append(el("span","tag","热度兜底"));
+      top.append(el("span","score","score " + it.score));
+      card.append(top);
+      card.append(el("div","why",it.reason));
+      if(it.evidence && it.evidence.length){
+        const ev = el("div","ev","依据: ");
+        it.evidence.forEach(e=>{
+          ev.append(el("code", null, `${e.item_id} ${e.title}`));
+          ev.append(document.createTextNode(`(相似度 ${e.similarity}) `));
+        });
+        card.append(ev);
+      }
+      box.append(card);
+    });
+  }catch(e){ $("#feed-meta").textContent = "失败: " + e.message; }
+}
+$("#btn-feed").onclick = loadFeed;
+
+// ---------- 审核记录 ----------
+async function loadAudit(){
+  const box = $("#audit-body");
+  try{
+    const d = await api("/api/audit?limit=30");
+    $("#audit-meta").textContent = `共 ${d.total} 条记录`;
+    box.innerHTML = "";
+    if(!d.items.length){ box.append(el("div","empty","还没有发布记录, 去“发布”页试一条。")); return; }
+    const t = el("table");
+    const thead = el("thead"); const tr = el("tr");
+    ["时间","原文(证据高亮)","结论","置信度","来源","降级"].forEach(h=>tr.append(el("th",null,h)));
+    thead.append(tr); t.append(thead);
+    const tb = el("tbody");
+    d.items.forEach(r=>{
+      const row = el("tr");
+      row.append(el("td",null,r.ts));
+      const td = el("td"); td.append(highlight(r.text, r.evidence)); row.append(td);
+      const td2 = el("td"); td2.append(badge(r.label)); row.append(td2);
+      row.append(el("td",null,String(r.confidence)));
+      row.append(el("td",null,r.evidence_source));
+      row.append(el("td",null,r.degraded?"是":"否"));
+      tb.append(row);
+    });
+    t.append(tb); box.append(t);
+  }catch(e){ box.textContent = "加载失败: " + e.message; }
+}
+$("#btn-audit").onclick = loadAudit;
+
+// ---------- 性能 ----------
+async function loadPerf(){
+  const box = $("#perf-body"); box.innerHTML = "";
+  try{
+    const [p, s] = await Promise.all([api("/api/perf"), api("/api/stats")]);
+    const info = el("div","kv");
+    [["用户数",s.users],["内容数",s.items],["交互数",s.interactions],["社交边",s.social_edges],
+     ["LLM 后端",`${s.llm_backend} / ${s.llm_model}`],["LLM 缓存命中",`${s.llm_cache.hit} 次`],
+     ["推荐缓存条目",s.cache_size],["数据版本",s.version]].forEach(([k,v])=>{
+      const d1=el("div"); d1.append(el("b",null,k)); d1.append(el("span",null,String(v))); info.append(d1);
+    });
+    box.append(info);
+    if(!p.n){ box.append(el("div","empty","还没有推荐请求记录。")); return; }
+    const t = el("table");
+    const head = el("tr"); ["阶段","P50 (ms)","P95 (ms)","均值 (ms)","占比"].forEach(h=>head.append(el("th",null,h)));
+    const thead = el("thead"); thead.append(head); t.append(thead);
+    const tb = el("tbody");
+    const phases = [["lookup","缓存查询"],["score","打分"],["rank","候选排序"],["reason","理由/证据生成"],["serialize","序列化"],["total","合计"]];
+    const maxP95 = Math.max(...phases.map(([k])=>p[k]?p[k].p95:0), 0.001);
+    phases.forEach(([k,label])=>{
+      if(!p[k]) return;
+      const row = el("tr");
+      row.append(el("td",null,label));
+      row.append(el("td",null,p[k].p50));
+      row.append(el("td",null,p[k].p95));
+      row.append(el("td",null,p[k].mean));
+      const td = el("td");
+      const bar = el("div","perfbar"); const i = el("i"); i.style.width = Math.max(2, p[k].p95/maxP95*100)+"%"; bar.append(i);
+      td.append(bar); row.append(td);
+      tb.append(row);
+    });
+    t.append(tb); box.append(t);
+    box.append(el("div","hint",`样本数 ${p.n}, 缓存命中率 ${(p.cache_hit_rate*100).toFixed(1)}%`));
+  }catch(e){ box.textContent = "加载失败: " + e.message; }
+}
+$("#btn-perf").onclick = loadPerf;
+
+loadUsers();
+</script>
+</body>
+</html>

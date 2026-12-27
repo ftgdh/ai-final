@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 实验运行日志（reproduce_all.sh 每次重新生成）
+logs/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+~$*
+
+# 课程实验报告（按课程要求不公开，仅保留在本地）
+实验报告.md
+实验报告.docx
+实验报告.pdf
