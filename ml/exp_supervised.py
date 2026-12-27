@@ -19,7 +19,7 @@ import supervised as SV
 
 C.setup_fonts()
 
-LRS = [0.1, 0.5, 1.0, 2.0]
+LRS = [0.05, 0.1, 0.5, 1.0, 2.0]
 L2S = [1e-4, 1e-3, 1e-2, 0.1, 0.3, 0.6, 1.0, 2.0]
 
 
