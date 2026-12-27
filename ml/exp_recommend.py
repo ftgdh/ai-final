@@ -87,7 +87,7 @@ def main():
     n_u, n_i = len(d["users"]), len(d["items"])
     R = D.build_matrix(d["inter"], n_u, n_i)
     W = D.social_matrix(d["social"], n_u)
-    Rtr, Rte = leave_out(R)
+    Rtr, Rte = leave_out(R, ratio=0.25)
 
     cold = np.where((Rtr > 0).sum(axis=1) < 3)[0]
     zero = np.where((Rtr > 0).sum(axis=1) == 0)[0]
