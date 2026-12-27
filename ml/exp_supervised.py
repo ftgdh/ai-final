@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--folds", type=int, default=5)
     a = ap.parse_args()
     d = D.load_all("data")
-    X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=False, norm=False)
+    X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=True, norm=False)
     folds = kfold(len(y), a.folds)
     print(f"X={X.shape} labels={labels} folds={a.folds}")
 
