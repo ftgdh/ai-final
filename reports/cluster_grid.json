@@ -118,6 +118,49 @@
       "ari_dept": 0.0,
       "min_size": 9,
       "max_share": 0.241
+    },
+    {
+      "k": 9,
+      "silhouette": 0.0285,
+      "inertia": 172.7,
+      "n_iter": 11,
+      "sizes": [
+        25,
+        25,
+        62,
+        5,
+        18,
+        80,
+        45,
+        34,
+        26
+      ],
+      "ari_group": 0.3963,
+      "ari_dept": -0.0025,
+      "min_size": 5,
+      "max_share": 0.25
+    },
+    {
+      "k": 10,
+      "silhouette": 0.0306,
+      "inertia": 170.4,
+      "n_iter": 11,
+      "sizes": [
+        18,
+        25,
+        66,
+        5,
+        16,
+        74,
+        48,
+        33,
+        24,
+        11
+      ],
+      "ari_group": 0.4144,
+      "ari_dept": -0.0037,
+      "min_size": 5,
+      "max_share": 0.231
     }
   ],
   "best_silhouette": {
