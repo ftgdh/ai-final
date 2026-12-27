@@ -85,7 +85,7 @@ def evaluate(model, Rtr, Rte, W, k=10):
 def main():
     d = D.load_all("data")
     n_u, n_i = len(d["users"]), len(d["items"])
-    R = D.build_matrix(d["inter"], n_u, n_i)
+    R = D.build_matrix(d["inter"], n_u, n_i, drop_noise=True)
     W = D.social_matrix(d["social"], n_u)
     Rtr, Rte = leave_out(R, ratio=0.25)
 
