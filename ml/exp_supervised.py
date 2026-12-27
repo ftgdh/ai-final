@@ -19,8 +19,8 @@ import supervised as SV
 
 C.setup_fonts()
 
-LRS = [0.05, 0.1, 0.5, 1.0, 2.0]
-L2S = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.3, 0.6, 1.0, 2.0]
+LRS = [0.1, 0.5, 1.0, 2.0]
+L2S = [1e-4, 1e-3, 1e-2, 0.1, 0.3, 0.6, 1.0, 2.0]
 
 
 def kfold(n, k, seed=7):
@@ -41,10 +41,10 @@ def cv_eval(make_model, X, y, folds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folds", type=int, default=10)
+    ap.add_argument("--folds", type=int, default=5)
     a = ap.parse_args()
     d = D.load_all("data")
-    X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=False, norm=False)
+    X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=True, norm=False)
     folds = kfold(len(y), a.folds)
     print(f"X={X.shape} labels={labels} folds={a.folds}")
 
@@ -81,7 +81,7 @@ def main():
         m = SV.LogisticRegression(lr=lr, l2=l2, epochs=3000, tol=1e-6).fit(X, y)
         curves.setdefault(l2, {})[lr] = m.loss_history_
 
-    for k in [1, 2, 3, 5, 7, 9, 13, 21]:
+    for k in [1, 3, 5, 7, 9, 13, 21]:
         i += 1
         t0 = time.time()
         f1, sd, acc = cv_eval(lambda k=k: SV.KNN(k=k), X, y, folds)
