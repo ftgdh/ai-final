@@ -85,9 +85,9 @@ def evaluate(model, Rtr, Rte, W, k=10):
 def main():
     d = D.load_all("data")
     n_u, n_i = len(d["users"]), len(d["items"])
-    R = D.build_matrix(d["inter"], n_u, n_i, drop_noise=True)
+    R = D.build_matrix(d["inter"], n_u, n_i)
     W = D.social_matrix(d["social"], n_u)
-    Rtr, Rte = leave_out(R, ratio=0.25)
+    Rtr, Rte = leave_out(R)
 
     cold = np.where((Rtr > 0).sum(axis=1) < 3)[0]
     zero = np.where((Rtr > 0).sum(axis=1) == 0)[0]
@@ -98,7 +98,7 @@ def main():
 
     res = {}
     res["popularity"] = evaluate(RC.Popularity(), Rtr, Rte, W)
-    res["itemknn"] = evaluate(RC.ItemKNN(topk=50), Rtr, Rte, W)
+    res["itemknn"] = evaluate(RC.ItemKNN(topk=30), Rtr, Rte, W)
     res["mf"] = evaluate(RC.MF(k=16, epochs=40, lr=0.02, lam=0.05, seed=42), Rtr, Rte, W)
     res["socialmf_buggy(基线原码)"] = evaluate(
         SocialMFBuggy(k=16, epochs=40, alpha=0.6, seed=42), Rtr, Rte, W)
