@@ -81,7 +81,7 @@ def main():
         m = SV.LogisticRegression(lr=lr, l2=l2, epochs=3000, tol=1e-6).fit(X, y)
         curves.setdefault(l2, {})[lr] = m.loss_history_
 
-    for k in [1, 3, 5, 7, 9, 13, 21]:
+    for k in [1, 2, 3, 5, 7, 9, 13, 21]:
         i += 1
         t0 = time.time()
         f1, sd, acc = cv_eval(lambda k=k: SV.KNN(k=k), X, y, folds)
