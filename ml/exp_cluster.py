@@ -42,9 +42,9 @@ def main():
     groups = np.array([int(u["group_id"]) for u in d["users"]])
     depts = np.array([u["dept"] for u in d["users"]])
 
-    grid = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 7, 8), seed=42, n_init=8)
+    grid = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 7, 8), seed=42, n_init=4)
     for r in grid:
-        lab, _, _, _ = cluster.kmeans(X, r["k"], seed=42, n_init=8)
+        lab, _, _, _ = cluster.kmeans(X, r["k"], seed=42, n_init=4)
         r["ari_group"] = round(ari(lab, groups), 4)
         r["ari_dept"] = round(ari(lab, depts), 4)
         r["min_size"] = int(min(r["sizes"]))

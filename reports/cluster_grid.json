@@ -101,23 +101,23 @@
     },
     {
       "k": 8,
-      "silhouette": 0.0271,
-      "inertia": 173.7,
-      "n_iter": 10,
+      "silhouette": 0.0696,
+      "inertia": 176.2,
+      "n_iter": 16,
       "sizes": [
-        41,
-        85,
-        32,
-        17,
-        17,
-        25,
-        32,
-        71
+        52,
+        49,
+        20,
+        39,
+        55,
+        19,
+        9,
+        77
       ],
-      "ari_group": 0.4513,
-      "ari_dept": -0.0029,
-      "min_size": 17,
-      "max_share": 0.266
+      "ari_group": 0.3276,
+      "ari_dept": 0.0,
+      "min_size": 9,
+      "max_share": 0.241
     }
   ],
   "best_silhouette": {
