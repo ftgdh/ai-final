@@ -98,15 +98,15 @@ def main():
 
     res = {}
     res["popularity"] = evaluate(RC.Popularity(), Rtr, Rte, W)
-    res["itemknn"] = evaluate(RC.ItemKNN(topk=20), Rtr, Rte, W)
-    res["mf"] = evaluate(RC.MF(k=16, epochs=80, lr=0.05, lam=0.1, seed=42), Rtr, Rte, W)
+    res["itemknn"] = evaluate(RC.ItemKNN(topk=30), Rtr, Rte, W)
+    res["mf"] = evaluate(RC.MF(k=16, epochs=40, lr=0.02, lam=0.05, seed=42), Rtr, Rte, W)
     res["socialmf_buggy(基线原码)"] = evaluate(
         SocialMFBuggy(k=16, epochs=40, alpha=0.6, seed=42), Rtr, Rte, W)
     res["socialmf_fixed(alpha=0.6)"] = evaluate(
         RC.SocialMF(k=16, epochs=40, lr=0.02, alpha=0.6, seed=42), Rtr, Rte, W)
 
     alpha_grid = []
-    for alpha in [0.0, 0.1, 0.2, 0.3, 0.6, 1.0, 2.0]:
+    for alpha in [0.0, 0.1, 0.3, 0.6, 1.0, 2.0]:
         r = evaluate(RC.SocialMF(k=16, epochs=40, lr=0.02, alpha=alpha, seed=42), Rtr, Rte, W)
         r["alpha"] = alpha
         alpha_grid.append(r)
@@ -126,7 +126,7 @@ def main():
     groups = np.array([int(u["group_id"]) for u in d["users"]])
     blend_grid = []
     for ws in [0.0, 0.3, 0.5, 0.8]:
-        for wg in [0.0, 0.2, 0.3, 0.5, 0.8]:
+        for wg in [0.0, 0.3, 0.5, 0.8]:
             m = RC.ColdStartBlend(RC.ItemKNN(topk=30), W, groups, w_social=ws, w_group=wg)
             r = evaluate(m, Rtr, Rte, W)
             r.update({"w_social": ws, "w_group": wg})
