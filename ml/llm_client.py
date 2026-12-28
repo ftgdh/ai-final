@@ -98,7 +98,7 @@ def extract_evidence(text, label, window=24):
 
 class LLMClient:
     def __init__(self, backend=None, base_url=None, model=None, api_key=None,
-                 max_retries=1, timeout=20, cache_size=4096):
+                 max_retries=3, timeout=20, cache_size=4096):
         self.backend = (backend or os.getenv("LLM_BACKEND", "mock")).lower()
         default_url, default_model = PROFILES.get(self.backend, PROFILES["local"])
         self.base_url = (base_url or os.getenv("LLM_BASE_URL") or default_url).rstrip("/")
