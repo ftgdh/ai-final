@@ -1,45 +1,45 @@
 {
-  "n_texts": 400,
+  "n_texts": 200,
   "backend": "mock",
   "model": "rule-mock",
-  "accuracy": 0.91,
-  "macro_f1": 0.9043,
+  "accuracy": 0.92,
+  "macro_f1": 0.9147,
   "per_class": [
     {
       "label": "abuse",
-      "precision": 0.825,
-      "recall": 0.9167,
-      "f1": 0.8684,
-      "support": 72
+      "precision": 0.8333,
+      "recall": 0.9459,
+      "f1": 0.8861,
+      "support": 37
     },
     {
       "label": "ad",
-      "precision": 0.8864,
-      "recall": 0.9176,
-      "f1": 0.9017,
-      "support": 85
+      "precision": 0.8913,
+      "recall": 0.9318,
+      "f1": 0.9111,
+      "support": 44
     },
     {
       "label": "normal",
-      "precision": 0.9535,
-      "recall": 0.9061,
-      "f1": 0.9292,
-      "support": 181
+      "precision": 0.9767,
+      "recall": 0.9032,
+      "f1": 0.9385,
+      "support": 93
     },
     {
       "label": "privacy",
-      "precision": 0.9333,
-      "recall": 0.9032,
-      "f1": 0.918,
-      "support": 62
+      "precision": 0.9231,
+      "recall": 0.9231,
+      "f1": 0.9231,
+      "support": 26
     }
   ],
-  "evidence_substring_rate": "228/228",
-  "evidence_keyword_hit_rate": "228/228",
-  "baseline_evidence_keyword_hit_rate": "91/228",
-  "baseline_evidence_nonempty": "219/400",
-  "avg_evidence_len": 10.03,
-  "avg_latency_ms": 0.016,
+  "evidence_substring_rate": "114/114",
+  "evidence_keyword_hit_rate": "114/114",
+  "baseline_evidence_keyword_hit_rate": "44/114",
+  "baseline_evidence_nonempty": "107/200",
+  "avg_evidence_len": 9.75,
+  "avg_latency_ms": 0.017,
   "total_sec": 0.0,
   "degraded_count": 0,
   "retry_used": 0,
@@ -58,7 +58,7 @@
     "degraded": false,
     "fallback_reason": "",
     "attempts": 2,
-    "latency_ms": 0.04,
+    "latency_ms": 0.05,
     "cache_hit": false
   },
   "fallback_test_deadnet": {
@@ -79,27 +79,27 @@
     "latency_ms": 0.01,
     "cache_hit": false
   },
-  "cache_hit_latency_ms": 0.0014,
+  "cache_hit_latency_ms": 0.0018,
   "cache_stats": {
-    "hit": 290,
-    "miss": 111
+    "hit": 108,
+    "miss": 93
   },
   "confusion": {
-    "abuse->abuse": 66,
-    "abuse->ad": 1,
-    "abuse->normal": 5,
+    "abuse->abuse": 35,
+    "abuse->ad": 0,
+    "abuse->normal": 2,
     "abuse->privacy": 0,
-    "ad->abuse": 5,
-    "ad->ad": 78,
-    "ad->normal": 1,
-    "ad->privacy": 1,
-    "normal->abuse": 6,
-    "normal->ad": 8,
-    "normal->normal": 164,
-    "normal->privacy": 3,
-    "privacy->abuse": 3,
+    "ad->abuse": 3,
+    "ad->ad": 41,
+    "ad->normal": 0,
+    "ad->privacy": 0,
+    "normal->abuse": 3,
+    "normal->ad": 4,
+    "normal->normal": 84,
+    "normal->privacy": 2,
+    "privacy->abuse": 1,
     "privacy->ad": 1,
-    "privacy->normal": 2,
-    "privacy->privacy": 56
+    "privacy->normal": 0,
+    "privacy->privacy": 24
   }
 }

@@ -76,7 +76,7 @@ def _hit_span(text, label):
     return None
 
 
-def extract_evidence(text, label, window=24):
+def extract_evidence(text, label, window=16):
     """从原文截取“包含命中关键词”的连续片段, 保证返回值一定是 text 的子串。"""
     if not text:
         return "", [0, 0]
@@ -98,7 +98,7 @@ def extract_evidence(text, label, window=24):
 
 class LLMClient:
     def __init__(self, backend=None, base_url=None, model=None, api_key=None,
-                 max_retries=3, timeout=20, cache_size=4096):
+                 max_retries=2, timeout=20, cache_size=4096):
         self.backend = (backend or os.getenv("LLM_BACKEND", "mock")).lower()
         default_url, default_model = PROFILES.get(self.backend, PROFILES["local"])
         self.base_url = (base_url or os.getenv("LLM_BASE_URL") or default_url).rstrip("/")
@@ -113,7 +113,7 @@ class LLMClient:
         self.stats = {"hit": 0, "miss": 0}
 
     # ---------- 低层 ----------
-    def chat(self, messages, temperature=0.0, max_tokens=512):
+    def chat(self, messages, temperature=0.2, max_tokens=512):
         """返回模型文本; 后端不可用时返回 None 并记录原因(由上层决定降级方式)。"""
         self.calls += 1
         if self.backend == "mock":

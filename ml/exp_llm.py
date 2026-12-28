@@ -56,7 +56,7 @@ class DeadBackend(L.LLMClient):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--n", type=int, default=200)
     a = ap.parse_args()
     d = D.load_all("data")
     texts = d["texts"][:a.n]
