@@ -76,7 +76,7 @@ def _hit_span(text, label):
     return None
 
 
-def extract_evidence(text, label, window=16):
+def extract_evidence(text, label, window=12):
     """从原文截取“包含命中关键词”的连续片段, 保证返回值一定是 text 的子串。"""
     if not text:
         return "", [0, 0]
