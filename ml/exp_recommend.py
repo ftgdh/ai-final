@@ -126,7 +126,7 @@ def main():
     groups = np.array([int(u["group_id"]) for u in d["users"]])
     blend_grid = []
     for ws in [0.0, 0.3, 0.5, 0.8]:
-        for wg in [0.0, 0.3, 0.5, 0.8]:
+        for wg in [0.0, 0.2, 0.3, 0.5, 0.8]:
             m = RC.ColdStartBlend(RC.ItemKNN(topk=30), W, groups, w_social=ws, w_group=wg)
             r = evaluate(m, Rtr, Rte, W)
             r.update({"w_social": ws, "w_group": wg})
