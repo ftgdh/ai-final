@@ -1,7 +1,7 @@
 # 大模型审核模块(改造后)评测
 
 - 后端: mock / rule-mock; 评测 200 条
-- Accuracy **0.92**, Macro-F1 **0.9147**, 200 条总耗时 0.0s (单条 0.028 ms)
+- Accuracy **0.92**, Macro-F1 **0.9147**, 200 条总耗时 0.0s (单条 0.018 ms)
 - 非 normal 预测 114 条, 证据可在原文回溯: **114/114** (evidence 均为原文子串, span 由 `text.find` 反查)
 - 证据包含触发关键词: **114/114**; 基线同口径仅 **44/114** (基线 evidence 非空条数 107/200, 其 evidence 一律是原文前 12 字, 与命中词无关)
 - 平均证据长度 9.75 字; 触发重试 0 次; 降级 0 次
@@ -35,7 +35,7 @@
   "degraded": false,
   "fallback_reason": "",
   "attempts": 2,
-  "latency_ms": 0.1,
+  "latency_ms": 0.04,
   "cache_hit": false
 }
 ```
@@ -61,4 +61,4 @@
   "cache_hit": false
 }
 ```
-- 命中缓存后单次耗时 0.0023 ms
+- 命中缓存后单次耗时 0.0015 ms
