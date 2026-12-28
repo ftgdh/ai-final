@@ -113,7 +113,7 @@ class LLMClient:
         self.stats = {"hit": 0, "miss": 0}
 
     # ---------- 低层 ----------
-    def chat(self, messages, temperature=0.2, max_tokens=512):
+    def chat(self, messages, temperature=0.0, max_tokens=512):
         """返回模型文本; 后端不可用时返回 None 并记录原因(由上层决定降级方式)。"""
         self.calls += 1
         if self.backend == "mock":
