@@ -106,7 +106,7 @@ def main():
         RC.SocialMF(k=16, epochs=40, lr=0.02, alpha=0.6, seed=42), Rtr, Rte, W)
 
     alpha_grid = []
-    for alpha in [0.0, 0.1, 0.3, 0.6, 1.0, 2.0]:
+    for alpha in [0.0, 0.1, 0.2, 0.3, 0.6, 1.0, 2.0]:
         r = evaluate(RC.SocialMF(k=16, epochs=40, lr=0.02, alpha=alpha, seed=42), Rtr, Rte, W)
         r["alpha"] = alpha
         alpha_grid.append(r)
