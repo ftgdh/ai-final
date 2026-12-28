@@ -99,7 +99,7 @@ def main():
     res = {}
     res["popularity"] = evaluate(RC.Popularity(), Rtr, Rte, W)
     res["itemknn"] = evaluate(RC.ItemKNN(topk=30), Rtr, Rte, W)
-    res["mf"] = evaluate(RC.MF(k=16, epochs=40, lr=0.02, lam=0.05, seed=42), Rtr, Rte, W)
+    res["mf"] = evaluate(RC.MF(k=16, epochs=80, lr=0.02, lam=0.05, seed=42), Rtr, Rte, W)
     res["socialmf_buggy(基线原码)"] = evaluate(
         SocialMFBuggy(k=16, epochs=40, alpha=0.6, seed=42), Rtr, Rte, W)
     res["socialmf_fixed(alpha=0.6)"] = evaluate(
