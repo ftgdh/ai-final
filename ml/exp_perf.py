@@ -18,7 +18,7 @@ C.setup_fonts()
 
 USERS = [f"u{i:04d}" for i in range(1, 51)]
 ROUNDS = 8
-K = 10
+K = 20
 
 
 def summarize(rec):
