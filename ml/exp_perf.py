@@ -16,9 +16,9 @@ import service as SV
 
 C.setup_fonts()
 
-USERS = [f"u{i:04d}" for i in range(1, 101)]
-ROUNDS = 8
-K = 20
+USERS = [f"u{i:04d}" for i in range(1, 51)]
+ROUNDS = 4
+K = 10
 
 
 def summarize(rec):
