@@ -78,7 +78,7 @@ def publish(body: dict):
 
 
 @app.get("/api/recommend")
-def recommend(user_id: str, k: int = Query(10, ge=1, le=50)):
+def recommend(user_id: str, k: int = Query(10, ge=1, le=100)):
     if user_id not in SVC.uid2row:
         raise HTTPException(404, "user not found")
     return SVC.recommend(user_id, k)

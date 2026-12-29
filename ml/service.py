@@ -47,7 +47,7 @@ class PerfRecorder:
 
 
 class RecService:
-    def __init__(self, data_dir="data", topk=30, cache_size=2048):
+    def __init__(self, data_dir="data", topk=50, cache_size=512):
         d = D.load_all(data_dir)
         self.d = d
         self.users, self.items = d["users"], d["items"]
