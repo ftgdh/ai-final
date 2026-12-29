@@ -31,7 +31,7 @@
       "cv_f1_std": 0.0255,
       "cv_acc_mean": 0.9156,
       "epochs_used": 1093,
-      "sec": 1.49,
+      "sec": 1.5,
       "holdout_f1": 0.8999
     },
     {
@@ -43,7 +43,7 @@
       "cv_f1_std": 0.0255,
       "cv_acc_mean": 0.9156,
       "epochs_used": 596,
-      "sec": 0.82,
+      "sec": 0.81,
       "holdout_f1": 0.8999
     },
     {
@@ -55,7 +55,7 @@
       "cv_f1_std": 0.0255,
       "cv_acc_mean": 0.9156,
       "epochs_used": 850,
-      "sec": 1.21,
+      "sec": 1.19,
       "holdout_f1": 0.8999
     },
     {
@@ -67,7 +67,7 @@
       "cv_f1_std": 0.0255,
       "cv_acc_mean": 0.9156,
       "epochs_used": 311,
-      "sec": 0.43,
+      "sec": 0.44,
       "holdout_f1": 0.8999
     },
     {
@@ -115,7 +115,7 @@
       "cv_f1_std": 0.0255,
       "cv_acc_mean": 0.9156,
       "epochs_used": 86,
-      "sec": 0.12,
+      "sec": 0.13,
       "holdout_f1": 0.8999
     },
     {
@@ -151,7 +151,7 @@
       "cv_f1_std": 0.0257,
       "cv_acc_mean": 0.9133,
       "epochs_used": 3000,
-      "sec": 4.12,
+      "sec": 4.11,
       "holdout_f1": 0.8999
     },
     {
@@ -163,7 +163,7 @@
       "cv_f1_std": 0.0168,
       "cv_acc_mean": 0.91,
       "epochs_used": 3000,
-      "sec": 4.17,
+      "sec": 4.15,
       "holdout_f1": 0.8999
     },
     {
@@ -175,7 +175,7 @@
       "cv_f1_std": 0.0176,
       "cv_acc_mean": 0.9078,
       "epochs_used": 2095,
-      "sec": 2.89,
+      "sec": 2.95,
       "holdout_f1": 0.8999
     },
     {
@@ -199,7 +199,7 @@
       "cv_f1_std": 0.0176,
       "cv_acc_mean": 0.9078,
       "epochs_used": 745,
-      "sec": 1.03,
+      "sec": 1.05,
       "holdout_f1": 0.8951
     },
     {
@@ -211,7 +211,7 @@
       "cv_f1_std": 0.014,
       "cv_acc_mean": 0.9044,
       "epochs_used": 3000,
-      "sec": 4.16,
+      "sec": 4.15,
       "holdout_f1": 0.8999
     },
     {
@@ -221,7 +221,7 @@
       "cv_f1_std": 0.0118,
       "cv_acc_mean": 0.9033,
       "epochs_used": 0,
-      "sec": 1.46,
+      "sec": 1.43,
       "holdout_f1": 0.893
     },
     {
@@ -231,7 +231,7 @@
       "cv_f1_std": 0.0118,
       "cv_acc_mean": 0.9033,
       "epochs_used": 0,
-      "sec": 1.87,
+      "sec": 1.89,
       "holdout_f1": 0.893
     },
     {
@@ -243,7 +243,7 @@
       "cv_f1_std": 0.0169,
       "cv_acc_mean": 0.9022,
       "epochs_used": 2971,
-      "sec": 4.14,
+      "sec": 4.15,
       "holdout_f1": 0.8951
     },
     {
@@ -255,7 +255,7 @@
       "cv_f1_std": 0.0169,
       "cv_acc_mean": 0.9022,
       "epochs_used": 1919,
-      "sec": 2.68,
+      "sec": 2.7,
       "holdout_f1": 0.8951
     },
     {
@@ -274,7 +274,7 @@
       "cv_f1_std": 0.0149,
       "cv_acc_mean": 0.8978,
       "epochs_used": 0,
-      "sec": 0.61,
+      "sec": 0.58,
       "holdout_f1": 0.8951
     },
     {
@@ -284,7 +284,7 @@
       "cv_f1_std": 0.0149,
       "cv_acc_mean": 0.8978,
       "epochs_used": 0,
-      "sec": 0.6,
+      "sec": 0.58,
       "holdout_f1": 0.8951
     },
     {
@@ -294,7 +294,7 @@
       "cv_f1_std": 0.0149,
       "cv_acc_mean": 0.8978,
       "epochs_used": 0,
-      "sec": 0.61,
+      "sec": 0.6,
       "holdout_f1": 0.8951
     },
     {
@@ -304,7 +304,7 @@
       "cv_f1_std": 0.0149,
       "cv_acc_mean": 0.8978,
       "epochs_used": 0,
-      "sec": 0.62,
+      "sec": 0.6,
       "holdout_f1": 0.8951
     },
     {
@@ -316,7 +316,7 @@
       "cv_f1_std": 0.0259,
       "cv_acc_mean": 0.8922,
       "epochs_used": 404,
-      "sec": 0.58,
+      "sec": 0.56,
       "holdout_f1": 0.8683
     },
     {
@@ -338,7 +338,7 @@
       "cv_f1_std": 0.0201,
       "cv_acc_mean": 0.8944,
       "epochs_used": 0,
-      "sec": 0.6,
+      "sec": 0.57,
       "holdout_f1": 0.8903
     },
     {
@@ -350,7 +350,7 @@
       "cv_f1_std": 0.0234,
       "cv_acc_mean": 0.8778,
       "epochs_used": 273,
-      "sec": 0.36,
+      "sec": 0.37,
       "holdout_f1": 0.839
     },
     {
@@ -370,7 +370,7 @@
       "cv_f1_std": 0.032,
       "cv_acc_mean": 0.8744,
       "epochs_used": 0,
-      "sec": 0.88,
+      "sec": 0.9,
       "holdout_f1": 0.893
     },
     {
@@ -390,7 +390,7 @@
       "cv_f1_std": 0.0138,
       "cv_acc_mean": 0.7322,
       "epochs_used": 0,
-      "sec": 0.45,
+      "sec": 0.46,
       "holdout_f1": 0.7081
     },
     {
@@ -424,7 +424,7 @@
       "cv_f1_std": 0.0459,
       "cv_acc_mean": 0.6411,
       "epochs_used": 0,
-      "sec": 0.29,
+      "sec": 0.3,
       "holdout_f1": 0.689
     },
     {
@@ -436,7 +436,7 @@
       "cv_f1_std": 0.0287,
       "cv_acc_mean": 0.5478,
       "epochs_used": 3000,
-      "sec": 4.1,
+      "sec": 4.15,
       "holdout_f1": 0.5851
     },
     {
@@ -448,7 +448,7 @@
       "cv_f1_std": 0.0227,
       "cv_acc_mean": 0.5089,
       "epochs_used": 3000,
-      "sec": 4.07,
+      "sec": 4.11,
       "holdout_f1": 0.5166
     },
     {
@@ -460,7 +460,7 @@
       "cv_f1_std": 0.0252,
       "cv_acc_mean": 0.5111,
       "epochs_used": 3000,
-      "sec": 4.04,
+      "sec": 4.14,
       "holdout_f1": 0.5089
     },
     {
@@ -470,7 +470,7 @@
       "cv_f1_std": 0.0743,
       "cv_acc_mean": 0.6367,
       "epochs_used": 0,
-      "sec": 0.17,
+      "sec": 0.16,
       "holdout_f1": 0.5078
     },
     {
@@ -482,7 +482,7 @@
       "cv_f1_std": 0.0649,
       "cv_acc_mean": 0.6144,
       "epochs_used": 324,
-      "sec": 0.48,
+      "sec": 0.5,
       "holdout_f1": 0.526
     },
     {
@@ -494,7 +494,7 @@
       "cv_f1_std": 0.0413,
       "cv_acc_mean": 0.4833,
       "epochs_used": 236,
-      "sec": 0.32,
+      "sec": 0.33,
       "holdout_f1": 0.2231
     },
     {
@@ -518,7 +518,7 @@
       "cv_f1_std": 0.0141,
       "cv_acc_mean": 0.1744,
       "epochs_used": 3000,
-      "sec": 4.34,
+      "sec": 4.38,
       "holdout_f1": 0.0741
     },
     {
@@ -530,7 +530,7 @@
       "cv_f1_std": 0.0141,
       "cv_acc_mean": 0.1744,
       "epochs_used": 3000,
-      "sec": 4.32,
+      "sec": 4.36,
       "holdout_f1": 0.0741
     }
   ],
